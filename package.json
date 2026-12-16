@@ -19,7 +19,9 @@
   },
   "homepage": "https://github.com/jolution/todo-nukem#readme",
   "scripts": {
-    "test": "bats github-actions/pr-ticket-link/tests/*.bats"
+    "test": "npm run test:skill",
+    "test:skill": "bats tests/skills/*.bats",
+    "validate:skill": "npx -y skills-ref@0.1.5 validate skills/todo-nukem"
   },
   "todonukem": {
     "ticketBaseUrl": "https://your-domain.atlassian.net/browse/"

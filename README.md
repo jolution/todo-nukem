@@ -17,62 +17,9 @@
 
 A specification for enhancing TODO messages with emojis for easier comprehension and organization.
 
-## Usage
-
-| Package | IDE / Environment | Description | Status |
-|---------|-------------------|-------------|--------|
-| [VSCode Extension](https://github.com/jolution/todo-nukem-vscode) | Visual Studio Code | Generator, viewer and snippets for the TODO Nukem convention | Alpha |
-| [ESLint Rule](https://github.com/jolution/eslint-plugin-todo-nukem) | ESLint | Custom rule to validate the convention | Alpha |
-| [Copilot Instructions](./.github/copilot-instructions.md#todo-comments) | GitHub Copilot | Instructions for using TODO Nukem convention with GitHub Copilot | Alpha |
-| [PR Ticket Link Action](https://github.com/jolution/todo-nukem-pr-ticket-link) | GitHub Actions | Automatically adds ticket links to Pull Request descriptions based on branch names | Alpha |
-
-
-### Technical integration
-
-#### Block-Commit (Commit Guard)
-
-The `[block-commit]` meta block is used to prevent a commit if this marker is present in the code. This is intended as a safety mechanism for critical TODOs that must be resolved before code can be committed.
-
-**Note:** This block does not work out of the box. You need to configure your tooling (e.g., git hooks) to enforce this rule. For example, with [lefthook](https://github.com/evilmartians/lefthook), you can block commits containing this marker.
-
-**Example in source code:**
-
-```js
-// TODO: [low] [fix] [optimize] Fix this logic [block-commit]
-```
-
-**Visual display (with decorations):**
-
-```js
-// TODO: 🟩 🐛 🛠️ Fix this logic ⛔
-```
-
-<details>
-<summary>Example solution: Commit blocking with lefthook</summary>
-
-```yaml
-commands:
-  block-commit-check:
-    run: |
-      MARKER="[block-commit]"
-      if grep -l "$MARKER" {staged_files} 2>/dev/null; then
-        echo "⛔ Commit blocked: Found '$MARKER' marker in staged files"
-        echo "Please resolve all TODOs with '$MARKER' before committing"
-        echo ""
-        echo "Found in:"
-        grep -Hn "$MARKER" {staged_files} 2>/dev/null
-        echo ""
-        echo "This blocking is based on TODO NUKEM convention."
-        echo " Learn more: https://github.com/jolution/todo-nukem/blob/main/README.md"
-        exit 1
-      fi
-```
-
-</details>
-
 ## 📚 Summary
 
-The TODO NUKEM specification is a lightweight convention applied to TODO comment messages. It offers straightforward guidelines for crafting feature-rich comments, facilitating the development of automated tools. Designed for rapid visual comprehension of tasks, this convention may enhances efficiency in coding.
+The TODO NUKEM specification is a lightweight convention applied to TODO comment messages. It offers straightforward guidelines for crafting feature-rich comments, facilitating the development of automated tools. Designed for rapid visual comprehension of tasks, this convention may enhance efficiency in coding.
 
 ## 🧠 Anatomy
 
@@ -177,7 +124,7 @@ We are happy to receive feedback on this.
 
 ## Some Elements missing?
 
-Are you missing an important emoji? Then take a look at the Contribution Guidelines and create a new issue or pull request.
+Are you missing an important emoji? Then take a look at the [Contribution Guidelines](CONTRIBUTING.md) and create a new issue or pull request.
 
 ```
 | 📦    | Context.Package  | Package |
@@ -203,13 +150,19 @@ Why Use this Comment Convention
 
 ![generate-demo.gif](resources/gif/generate-demo.gif)
 
+The interactive wizard guides you through the comment in five steps: priority, type, context, message and optional meta blocks.
+
+[![Interactive wizard steps in the TODO NUKEM VS Code extension](resources/png/generate-wizard-steps.png)](https://github.com/jolution/todo-nukem-vscode)
+
+The VS Code extension also provides a sidebar overview and decorates TODO comments directly in the editor.
+
+[![TODO NUKEM sidebar and editor decorations in VS Code](resources/png/vscode-extension-sidebar.png)](https://github.com/jolution/todo-nukem-vscode)
+
 #### Filtering
 
-_The following is just a demo of what filtering could look like functionally in the future:_
+Filter TODO NUKEM comments by context in the VS Code extension.
 
-You see here an old state of the prio emojis.
-
-![filtering-demo.gif](resources/gif/filtering-demo.gif)
+[![Filtering TODO NUKEM comments by context in VS Code](resources/png/filter-by-context.png)](https://github.com/jolution/todo-nukem-vscode)
 
 ## ❓FAQ
 
@@ -251,6 +204,116 @@ Here a unit of the block begins with square brackets. Within the square brackets
 The VSCode extension and other tools can decorate the keys with emojis for better visual comprehension while keeping the source code clean and readable.
 
 The language is English. This also applies to the date or quarter format.
+
+## Tools
+
+| Package | IDE / Environment | Description | Status |
+|---------|-------------------|-------------|--------|
+| [VSCode Extension](https://github.com/jolution/todo-nukem-vscode) | Visual Studio Code | Generator, viewer and snippets for the TODO Nukem convention | Alpha |
+| [ESLint Rule](https://github.com/jolution/eslint-plugin-todo-nukem) | ESLint | Custom rule to validate the convention | Alpha |
+| [Copilot Instructions](./.github/copilot-instructions.md#todo-comments) | GitHub Copilot | Instructions for using TODO NUKEM convention with GitHub Copilot | Alpha |
+| [Agent Skill](./skills/todo-nukem/SKILL.md) | Any AI agent supporting [Agent Skills](https://agentskills.io) (Copilot, Claude Code, Codex, Cursor, …) | Lets AI agents write, migrate and review TODOs using the convention | Alpha |
+| [PR Ticket Link Action](https://github.com/jolution/todo-nukem-pr-ticket-link) | GitHub Actions | Automatically adds ticket links to Pull Request descriptions based on branch names | Alpha |
+
+### Technical integration
+
+#### Block-Commit (Commit Guard)
+
+The `[block-commit]` meta block is used to prevent a commit if this marker is present in the code. This is intended as a safety mechanism for critical TODOs that must be resolved before code can be committed.
+
+**Note:** This block does not work out of the box. You need to configure your tooling (e.g., git hooks) to enforce this rule. For example, with [lefthook](https://github.com/evilmartians/lefthook), you can block commits containing this marker.
+
+**Example in source code:**
+
+```js
+// TODO: [low] [fix] [optimize] Fix this logic [block-commit]
+```
+
+**Visual display (with decorations):**
+
+```js
+// TODO: 🟩 🐛 🛠️ Fix this logic ⛔
+```
+
+<details>
+<summary>Example solution: Commit blocking with lefthook</summary>
+
+```yaml
+commands:
+  block-commit-check:
+    run: |
+      MARKER="[block-commit]"
+      if grep -l "$MARKER" {staged_files} 2>/dev/null; then
+        echo "⛔ Commit blocked: Found '$MARKER' marker in staged files"
+        echo "Please resolve all TODOs with '$MARKER' before committing"
+        echo ""
+        echo "Found in:"
+        grep -Hn "$MARKER" {staged_files} 2>/dev/null
+        echo ""
+        echo "This blocking is based on TODO NUKEM convention."
+        echo " Learn more: https://github.com/jolution/todo-nukem/blob/main/README.md"
+        exit 1
+      fi
+```
+
+</details>
+
+### AI Agent Skill
+
+The [todo-nukem skill](./skills/todo-nukem/SKILL.md) teaches AI coding agents (GitHub Copilot, Claude Code, Codex, Cursor, …) to write, migrate and review TODOs using the convention. It follows the open [Agent Skills](https://agentskills.io) standard.
+
+```bash
+npx skills add jolution/todo-nukem            # current project
+npx skills add jolution/todo-nukem --global   # all your projects
+```
+
+<details>
+<summary>Features, manual installation and examples</summary>
+
+**What it does**
+
+- **Write:** new TODO comments are created in the TODO NUKEM format automatically, without mentioning the skill in your prompt.
+- **Migrate:** existing `TODO`, `FIXME`, `HACK` or `XXX` comments are converted; priority, type and context are derived from the code, ticket references are kept.
+- **Review:** TODOs violating the convention are reported with file, line and a corrected suggestion.
+- **Verify:** the agent checks its result with the bundled [check-todos.sh](./skills/todo-nukem/scripts/check-todos.sh) script.
+
+The agent never invents tickets, assignees or deadlines. Uncertain classifications are marked with `[tbd]`.
+
+**Manual installation**
+
+Copy the [skills/todo-nukem](./skills/todo-nukem) folder into your agent's skill directory, e.g. `.github/skills/` (Copilot), `.claude/skills/` (Claude Code) or `.agents/skills/`.
+
+**Test prompt**
+
+Run this in a new agent session after installing to check that the skill is picked up:
+
+```text
+Create a file demo.ts with a function loadUser(id) that fetches /api/users/{id}.
+Add a TODO for missing caching and one for the crash on empty ids (ticket JIRA-42).
+```
+
+Expected result (classification may vary):
+
+```ts
+// TODO: [low] [feature] [perf] Add caching for user requests
+// TODO: [high] [fix] [review] Handle empty id to prevent crash [ticket: JIRA-42]
+```
+
+**Usage examples**
+
+```text
+Add a TODO for the missing error handling in loadUser.
+Migrate all TODO and FIXME comments in src/ to TODO NUKEM.
+Review the TODOs in this project.
+```
+
+The format checker can also be used without an agent, e.g. in CI or git hooks:
+
+```bash
+find src -name '*.ts' -exec skills/todo-nukem/scripts/check-todos.sh {} +
+```
+
+</details>
 
 ## 🗺️ Roadmap
 
@@ -343,3 +406,7 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
 This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
+
+## 🛠️ Contributing
+
+Development setup, tests and conventions are described in [CONTRIBUTING.md](CONTRIBUTING.md).
